@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookhub-deployment
+  labels:
+    app: bookhub-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookhub-deployment
+  template:
+    metadata:
+      labels:
+        app: bookhub-deployment
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+      containers:
+        - name: bookhub-mvc
+          image: trawen/bookhub-mvc:0.1.1
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop: ["ALL"]
+
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://*:8000"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: postgresPassword
+                  name: bookhub-secrets
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  key: postgresUser
+                  name: bookhub-configmap
+            - name: MONGO_LOGS_USER
+              valueFrom:
+                configMapKeyRef:
+                  key: mongoLogsUser
+                  name: bookhub-configmap
+            - name: MONGO_LOGS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: mongoLogsPassword
+                  name: bookhub-secrets
+            - name: PowerUserSettings__Email
+              valueFrom:
+                configMapKeyRef:
+                  key: bookhubPowerUserEmail
+                  name: bookhub-configmap
+            - name: PowerUserSettings__Password
+              valueFrom:
+                secretKeyRef:
+                  key: powerUserPassword
+                  name: bookhub-secrets
+            - name: ConnectionStrings__DefaultConnection
+              value: "Host=bookhub-db-service;Database=$(POSTGRES_USER);Username=$(POSTGRES_USER);Password=$(POSTGRES_PASSWORD);Port=5432"
+            - name: ConnectionStrings__MongoDB-Logs
+              value: "mongodb://$(MONGO_LOGS_USER):$(MONGO_LOGS_PASSWORD)@bookhub-log-db-service:27017/logs"
+
+          resources:
+            limits:
+              cpu: "1"
+              memory: 8Gi
+            requests:
+              cpu: "1"
+              memory: 8Gi

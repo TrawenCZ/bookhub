@@ -1,0 +1,4 @@
+﻿@using WebMVC.Models
+@model BusinessLayer.DTOs.OrderDTOs.ResponseOrderDto
+
+@await Html.PartialAsync("_GenericEntityView", new GenericEntityViewModel() {Entity = Model})

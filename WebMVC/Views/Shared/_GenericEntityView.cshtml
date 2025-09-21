@@ -1,0 +1,59 @@
+﻿@using System.Collections
+@using WebMVC.Helpers
+@model GenericEntityViewModel
+
+<div class="tw-flex tw-flex-col tw-gap-4 tw-p-4 tw-border tw-rounded-md [&_h2]:tw-font-bold">
+    @* OrderBy so that properties with "simple serializable types" (eg., string, DateTime) come first *@
+    @foreach (var prop in Model.Entity.GetType()
+                               .GetProperties()
+                               .OrderBy(k => !k.PropertyType
+                                               .IsSimpleType()))
+    {
+        var isEnumerableAndNotString = typeof(IEnumerable).IsAssignableFrom(prop.PropertyType) && prop.PropertyType != typeof(string);
+        var propValue = prop.GetValue(Model.Entity, null);
+        var humanFriendlyName = FormGeneratorHelper.PropNameToHumanFriendlyFormat(prop.Name);
+
+        <div>
+            <h2>@humanFriendlyName</h2>
+            @if (isEnumerableAndNotString && propValue != null)
+            {
+                var propValueAsList = ((IEnumerable)propValue).Cast<object>()
+                                                              .ToList();
+                @if (propValueAsList.Count == 0)
+                {
+                    <p class="tw-italic">No data.</p>
+                }
+                else
+                {
+                    <div class="tw-border tw-rounded-md tw-p-3 tw-flex tw-flex-wrap tw-gap-2">
+                        @foreach (var elem in propValueAsList)
+                        {
+                            @if (elem.GetType()
+                                     .IsSimpleType()
+                                )
+                            {
+                                <p>@elem</p>
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("_GenericEntityView", new GenericEntityViewModel { Entity = elem })
+                            }
+                        }
+                    </div>
+                }
+            }
+            else if (prop.PropertyType.IsSimpleType())
+            {
+                <p>@propValue</p>
+            }
+            else if (propValue != null)
+            {
+                @await Html.PartialAsync("_GenericEntityView", new GenericEntityViewModel { Entity = propValue })
+            }
+            else
+            {
+                <p class="tw-italic">No data.</p>
+            }
+        </div>
+    }
+</div>

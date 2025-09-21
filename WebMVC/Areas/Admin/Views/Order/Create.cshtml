@@ -1,0 +1,4 @@
+﻿@using BusinessLayer.DTOs.OrderDTOs
+@using WebMVC.Models.FormElements
+
+@await Html.PartialAsync("FormElements/_FormGenerator", new FormGeneratorViewModel { EntityType = typeof(AddOrderDto), Action = "Create", FormTitle = "Create new Order record"})

@@ -1,0 +1,9 @@
+﻿@model ErrorMessageViewModel
+
+<div class="tw-flex tw-flex-col tw-gap-3">
+    <h1>An error occurred while trying to process your request:</h1>
+    <h2 class="tw-text-error tw-font-bold tw-text-2xl">@Model.Title</h2>
+    <p>@Model.Description</p>
+    
+    <a href="/" class="tw-border tw-rounded-md tw-px-4 tw-py-2">Back to Home</a>
+</div>

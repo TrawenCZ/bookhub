@@ -1,0 +1,54 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using WebMVC.TagHelpers
+@model WebMVC.Models.Account.LoginViewModel
+
+@{
+var loginButtonModel = new ButtonViewModel
+{
+    Text = "Login",
+    AspAction = "Login",
+    AspController = "Account",
+};
+var registerButtonModel = new ButtonViewModel
+{
+    Text = "Register",
+    AspAction = "Register",
+    AspController = "Account",
+};
+}
+
+<form asp-action="Login" method="post">
+    <div class="d-flex flex-column align-items-center tw-mx-auto tw-max-w-[30rem] tw-mt-28 tw-border tw-p-8 tw-rounded-lg [&>label]:tw-w-full [&>label]:tw-text-left [&>label]:tw-font-medium [&_.input-group-prepend]:tw-w-10 [&_.input-group-text]:tw-justify-center [&_.field-validation-error]:tw-text-red-400">
+        <typography class-name="headline-medium" class="tw-mb-6">Let's login to your account</typography>
+        <label asp-for="Email"></label>
+        <div class="input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">@@</span>
+            </div>
+            <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" asp-for="Email">
+            
+        </div>
+        <span asp-validation-for="Email"></span>
+
+        <label asp-for="Password"></label>
+        <div class="input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">*</span>
+            </div>
+            <input type="password" class="form-control" placeholder="Password" aria-label="Password" aria-describedby="basic-addon1" asp-for="Password">
+            
+        </div>
+        <span asp-validation-for="Password"></span>
+
+        <div class="form-check tw-mb-6 checked:[&>.form-check-input]:tw-bg-primary checked:[&>.form-check-input]:tw-border-primary">
+            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" asp-for="RememberMe">
+            <label class="form-check-label" asp-for="RememberMe">
+                Remember me
+            </label>
+        </div>
+        <div class="tw-gap-4 tw-flex [&>*]:tw-w-32 [&>*]:tw-px-3 [&>*]:tw-py-2">
+            @await Html.PartialAsync("_OutlinedButton", registerButtonModel)
+            @await Html.PartialAsync("FormElements/_FormButton", loginButtonModel)
+        </div>
+    </div>
+</form>

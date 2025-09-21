@@ -1,0 +1,6 @@
+﻿<div class="tw-flex tw-flex-col tw-items-center tw-w-full">
+    <h1 class="tw-font-bold tw-text-2xl tw-text-error">You do not have permissions to access this route!</h1>
+    <p class="tw-my-4">Contact support if you think this a mistake.</p>
+    
+    @await Html.PartialAsync("_Button", new ButtonViewModel() {Text = "Back to Home", AspController = "Home"})
+</div>

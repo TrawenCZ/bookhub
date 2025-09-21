@@ -1,0 +1,159 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  max-width: 1120px;
+  margin: 0 auto 60px auto;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: 'Inter', sans-serif;
+}
+
+nav {
+  background-color: var(--surface);
+}
+
+/* Color Palette */
+:root {
+  --primary: #20A0A9;
+  --primary-hovered: #20b0bb;
+  --on-primary: #F4F4F4;
+
+  --container: #F4F4F4;
+  --on-container: #303030;
+
+  --success: #00A96E;
+
+  --error: #9D1E16;
+  --on-error: #FFF;
+  --error-container: #F9DEDC;
+  --on-error-container: #410E0B;
+
+  --surface: #F4F4F4;
+  --surface-light: #FFFFFF;
+  --on-surface: #303030;
+  --on-surface-var: #585858;
+
+  --border: #8E8E8E;
+  --border-light: #d0d0d0;
+  --border-lighter: #E2E2E2;
+
+  --btn-primary: #303030;
+  --btn-primary-hovered: #585858;
+}
+
+/* Typography */
+.display-medium {
+  font-size: 40px;
+}
+
+.headline-large {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.headline-medium {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.headline-small {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.body-large {
+  font-size: 20px;
+}
+
+.body-large-thin {
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.body-medium {
+  font-size: 16px;
+}
+
+.body-small {
+  font-size: 14px;
+}
+
+.label-large {
+  font-size: 14px;
+}
+
+.label-medium {
+  font-size: 12px;
+}
+
+.label-small {
+  font-size: 11px;
+}
+
+/* Helper Classes for Colors */
+.text-primary {
+  color: var(--primary);
+}
+
+.text-on-primary {
+  color: var(--on-primary);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+.text-surface {
+  color: var(--on-surface);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.alkatra {
+  font-family: "Alkatra", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.select-input {
+  svg {
+    padding-right: 5rem;
+  }
+}
+
+.shrink-card {
+  div {
+    max-width: 450px;
+    min-width: unset;
+    div {
+      width: unset !important;
+    }
+  }
+  img {
+    height: 275px;
+  }
+}

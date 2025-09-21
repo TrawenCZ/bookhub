@@ -1,0 +1,8 @@
+﻿@model MessageViewModel
+
+<div class="tw-self-center tw-p-4 tw-border tw-rounded-md">
+@foreach (var (message, className) in Model.MessagesWithClassNames)
+{
+    <p class="@className">@message</p>
+}
+</div>

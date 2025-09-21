@@ -1,0 +1,19 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Database=example-db-name;Username=example-db-user;Password=example-most-secure-password;Port=5432",
+    "MongoDB-Logs": "mongodb://localhost:27017/logs"
+  },
+  "Auth": {
+    "Token": "JakubKosvanecJeTenNejlepsiCviciciNaSvete"
+  },
+  "PowerUserSettings": {
+    "Email": "root@rootish.com",
+    "Password": "iamgROOT!001"
+  }
+}

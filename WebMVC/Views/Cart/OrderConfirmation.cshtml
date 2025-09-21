@@ -1,0 +1,49 @@
+﻿@using BusinessLayer.DTOs.CartDTOs
+@using Mapster
+@using Microsoft.AspNetCore.Html
+@using WebMVC.TagHelpers
+@model BusinessLayer.DTOs.OrderDTOs.ResponseOrderDto
+
+@{
+    var cartItemAliases = Model.OrderItems?.Select(oi => oi.Adapt<ResponseCartItemDto>());
+    var itemPriceSum = Model.OrderItems?.Sum(oi => oi.Price * oi.Quantity) ?? 0;
+    var buttonGoBackHome = new ButtonViewModel
+    {
+        Text = "Take me back home",
+        Icon = new HtmlString("<span class=\"material-icons tw-text-3xl\">auto_stories</span>"),
+        CssClass = "tw-w-96 tw-h-14 tw-p-8"
+    };
+}
+
+<div class="tw-flex tw-flex-col">
+    <typography class-name="headline-large tw-text-center tw-mb-6 tw-mt-12">Thank you for your purchase! 🤩</typography>
+    <typography class-name="body-large tw-text-center tw-mx-auto tw-mb-32 tw-max-w-[500px]">We hope you enjoy the reading. Down below are the books that you purchased from us.</typography>
+    <div class="tw-flex tw-flex-grow [&_#quantityControls]:tw-hidden tw-flex-wrap tw-gap-16 tw-justify-center">
+        @if (cartItemAliases != null)
+        {
+            @foreach (var cartItem in cartItemAliases)
+            {
+                <div class="tw-flex tw-flex-col tw-gap-2 tw-items-start shrink-card">
+                    <typography class-name="body-medium tw-ml-1">Amount - @(cartItem.Quantity)</typography>
+                    @await Html.PartialAsync("Item", cartItem)
+                </div>
+            }
+        }
+
+    </div>
+    <div class="tw-flex tw-justify-between">
+
+        @if (itemPriceSum != Model.TotalPrice)
+        {
+            <typography class-name="tw-text-xl">Gift Card Discount</typography>
+            <typography class-name="tw-text-xl tw-text-success">@(Model.TotalPrice - itemPriceSum) CZK</typography>
+        }
+    </div>
+    <div class="tw-flex tw-justify-center tw-mx-auto tw-my-12 tw-max-w-max tw-mb-16 tw-mb-2 tw-gap-4 tw-border-b tw-border-border-light">
+        <typography class-name="headline-medium">Total Price -</typography>
+        <typography class-name="headline-medium">@Model.TotalPrice CZK</typography>
+    </div>
+    <div class="tw-flex tw-w-full tw-justify-center tw-mt-8">
+        @Html.Partial("_Button", buttonGoBackHome)
+    </div>
+</div>

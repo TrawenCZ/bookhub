@@ -1,0 +1,34 @@
+﻿@using Microsoft.AspNetCore.Html
+@using WebMVC.TagHelpers
+@model BookSimpleViewModel
+
+@{
+    var buttonSeeMore = new ButtonViewModel
+    {
+        Text = "See more",
+        Icon = new HtmlString($"<span class=\"material-icons tw-text-3xl\">arrow_right_alt</span>"),
+        CssClass = "tw-w-64 tw-h-14 tw-self-end",
+        AspController = "Book",
+        AspAction = "Details",
+        AspRouteId = Model.Id.ToString()
+    };
+}
+
+<div class="tw-p-2 tw-w-full tw-flex tw-flex-col tw-gap-12 @Model.CssClass">
+    <div class="tw-divide-y tw-divide-solid tw-h-[1px] tw-w-[80%] tw-mx-auto tw-bg-border-light"></div>
+    <div class="tw-flex tw-flex-col">
+        <typography class-name="headline-medium tw-text-center alkatra tw-font-normal tw-text-2xl">Our Recommendation</typography>
+        <img src="~/assets/recommendation-fancy-line.png" alt=" " class="tw-w-[400px] tw-mx-auto">
+    </div>
+    <div class="tw-flex tw-flex-row tw-gap-8">
+        <img src="@Model.Image?.FilePath" alt="@Model.Image?.Alt" class="tw-max-w-64 tw-w-full tw-h-96 tw-bg-gray-200 tw-rounded-lg">
+        <div class="tw-flex tw-flex-col tw-gap-1 tw-justify-between tw-w-full">
+            <div class="tw-flex tw-flex-col tw-gap-4">
+                <typography class-name="headline-medium tw-text-start">@Model.Name</typography>
+                <typography class-name="body-medium tw-text-on-surface tw-text-start">@Model.Description</typography>
+            </div>
+            @await Html.PartialAsync("_Button", buttonSeeMore)
+        </div>
+    </div>
+    <div class="tw-divide-y tw-divide-solid tw-h-[1px] tw-w-[80%] tw-mx-auto tw-bg-border-light"></div>
+</div>

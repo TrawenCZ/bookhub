@@ -1,0 +1,60 @@
+﻿@using System.Collections
+@using System.Reflection
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using WebMVC.Helpers
+@model WebMVC.Models.FormElements.FormGeneratorViewModel
+
+<h1 class="tw-font-bold tw-text-xl tw-text-center">@Model.FormTitle</h1>
+<form asp-for="@Model.Action" method="post">
+    <div class="d-flex flex-column tw-mx-auto tw-max-w-[30rem] tw-mt-2 tw-border tw-p-8 tw-rounded-lg [&>label]:tw-w-full [&>label]:tw-text-left [&>label]:tw-font-medium [&_.input-group-prepend]:tw-w-10 [&_.input-group-text]:tw-justify-center [&_.field-validation-error]:tw-text-red-400">
+        @foreach (var prop in Model.EntityType.GetProperties())
+        {
+            var humanFriendlyName = FormGeneratorHelper.PropNameToHumanFriendlyFormat(prop.Name);
+            var inputType = "text";
+            var isEnumerableAndNotString = typeof(IEnumerable).IsAssignableFrom(prop.PropertyType) && prop.PropertyType != typeof(string);
+            var fieldPrefillRaw = Model.PrefillValues?.GetType()
+                                       .GetProperty(prop.Name)
+                                       ?.GetValue(Model.PrefillValues, null);
+            var fieldPrefill = fieldPrefillRaw?.ToString() ?? "";
+            if (isEnumerableAndNotString && fieldPrefillRaw != null)
+            {
+                fieldPrefill = string.Join(",", ((IEnumerable)fieldPrefillRaw).Cast<object>()
+                                                                              .ToList());
+            }
+
+            if (prop.PropertyType == typeof(int) || prop.PropertyType == typeof(decimal) || prop.PropertyType == typeof(double))
+            {
+                inputType = "number";
+            } else if (prop.PropertyType == typeof(DateTime?) || prop.PropertyType == typeof(DateTime))
+            {
+                inputType = "datetime-local";
+                if (fieldPrefillRaw != null)
+                {
+                    fieldPrefill = ((DateTime)fieldPrefillRaw).ToString("yyyy-MM-ddThh:mm");
+
+                }
+            }
+
+            <div class="tw-flex tw-flex-col mb-3">
+                <label asp-for="@prop.Name">
+                    @humanFriendlyName
+                    @if (isEnumerableAndNotString)
+                    {
+                        <span>(separated by comma ',')</span>
+                    }
+                </label>
+                <input type="@inputType" name="@prop.Name" class="form-control" placeholder="@humanFriendlyName" value="@fieldPrefill" @(new NullabilityInfoContext().Create(prop)
+                                                                                                                                                                     .WriteState is NullabilityState.Nullable
+                                                                                                                                           ? ""
+                                                                                                                                           : "required") @(prop.Name == "Id" ? "disabled" : "")/>
+
+            </div>
+        }
+        <div class="tw-gap-4 tw-flex tw-justify-end [&>*]:tw-w-32 [&>*]:tw-px-3 [&>*]:tw-py-2">
+            @await Html.PartialAsync("FormElements/_FormButton", new ButtonViewModel
+            {
+                Text = "Confirm"
+            })
+        </div>
+    </div>
+</form>

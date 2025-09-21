@@ -1,0 +1,18 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model WebMVC.Models.Home.HomeViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to <span class="tw-font-bold">BookHub</span>!</h1>
+    <component type="typeof(SearchBar)" render-mode="ServerPrerendered"/>
+    @await Html.PartialAsync("_Carousel", Model.BestSellerBooks)
+    @await Html.PartialAsync("Recommended", Model.OurRecommendationBook)
+    @foreach (var carouselSet in Model.CarouselSets)
+    {
+        @await Html.PartialAsync("_Carousel", carouselSet)
+    }
+</div>

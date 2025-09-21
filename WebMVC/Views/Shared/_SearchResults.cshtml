@@ -1,0 +1,111 @@
+﻿@using System.Net
+@using BusinessLayer.Utils
+@using Microsoft.AspNetCore.Html
+@using WebMVC.TagHelpers
+@model BusinessLayer.DTOs.SearchDTOs.ResponseDetailedSearchResultDto
+
+@{
+    var buttonGoBack = new ButtonViewModel
+    {
+        Text = "Go back",
+        Icon = new HtmlString("<span class=\"material-icons tw-text-3xl\">arrow_back</span>"),
+        CssClass = "tw-w-48 tw-h-14"
+    };
+}
+
+<typography class-name="display-medium tw-font-bold tw-text-center tw-mx-auto tw-w-full tw-my-16">Your Search Results for '@Model.Value'</typography>
+
+@if (Model.Authors.Count == 0 && Model.Genres.Count == 0 && Model.Books.Count == 0 && Model.Publishers.Count == 0)
+{
+    <div class="tw-flex tw-flex-col tw-justify-center tw-items-center tw-w-full tw-h-full">
+        <typography class-name="body-large tw-text-center tw-mx-auto tw-w-full tw-my-16">No results found :(</typography>
+        @await Html.PartialAsync("_Button", buttonGoBack)
+    </div>
+}
+
+@if (Model.Authors.Count != 0)
+{
+    <div class="tw-flex tw-flex-col tw-gap-8 tw-mb-12">
+        <typography class-name="headline-medium">Authors</typography>
+        <div class="tw-flex tw-flex-row tw-gap-3 tw-flex-wrap tw-justify-start tw-w-full">
+            @foreach (var author in Model.Authors)
+            {
+                <a class="tw-p-2 tw-rounded-md tw-bg-on-surface-var tw-text-on-primary hover:tw-text-on-primary" asp-action="SingleAuthorBooks" asp-controller="Author" asp-route-id="@author.Id">
+                    @author.Name
+                </a>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.Books.Count != 0)
+{
+    <div class="tw-flex tw-flex-col tw-gap-8 tw-mb-12">
+        <typography class-name="headline-medium">Books</typography>
+        <div class="tw-flex tw-flex-row tw-gap-8 tw-flex-wrap tw-justify-center tw-w-full">
+            @foreach (var book in Model.Books)
+            {
+                var bookSimpleViewModel = new BookSimpleViewModel
+                {
+                    Id = book.Id,
+                    Name = book.Name,
+                    Description = book.Description,
+                    Price = book.Price,
+                    CreatedAt = book.CreatedAt,
+                    Image = book.Image
+                };
+                @await Html.PartialAsync("_BookSimple", bookSimpleViewModel)
+            }
+        </div>
+    </div>
+}
+
+@if (Model.Genres.Count != 0)
+{
+    <div class="tw-flex tw-flex-col tw-gap-8 tw-mb-12">
+        <typography class-name="headline-medium">Genres</typography>
+        <div class="tw-flex tw-flex-row tw-gap-3 tw-flex-wrap tw-justify-start tw-w-full">
+            @foreach (var genre in Model.Genres)
+            {
+                <a class="tw-bg-gray-200 tw-text-gray-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-sm tw-font-medium" asp-action="BooksByGenre" asp-controller="Book" asp-route-id="@genre.Id">
+                    @genre.Name
+                </a>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.Publishers.Count != 0)
+{
+    <div class="tw-flex tw-flex-col tw-gap-8 tw-mb-12">
+        <typography class-name="headline-medium">Publishers</typography>
+        <div class="tw-flex tw-flex-row tw-gap-3 tw-flex-wrap tw-justify-start tw-w-full">
+            @foreach (var publisher in Model.Publishers)
+            {
+                <div class="tw-p-2 tw-rounded-md tw-bg-on-surface-var tw-text-on-primary">
+                    @publisher.Name
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<div class="tw-flex tw-gap-2 tw-justify-center [&>a]:tw-border [&>a]:tw-border-btn-primary [&>a]:tw-rounded-md [&>a]:tw-px-4 [&>a]:tw-py-2 [&>a]:tw-flex [&>a]:tw-items-center [&>a]:tw-gap-2 hover:[&>a]:tw-bg-btn-primary hover:[&>a]:tw-text-on-primary">
+    @if (Model.Page > 1)
+    {
+        <a href="@($"Search/GetSearchResults?Value={WebUtility.UrlEncode(Model.Value)}&Page={Model.Page - 1}")">
+            <span class="material-icons">
+                chevron_left
+            </span>Previous page
+        </a>
+    }
+    @if (Model.Authors.Count == Constants.DefaultItemsPerPage || Model.Genres.Count == Constants.DefaultItemsPerPage || Model.Books.Count == Constants.DefaultItemsPerPage || Model.Publishers.Count == Constants.DefaultItemsPerPage)
+    {
+        <a href="@($"Search/GetSearchResults?Value={WebUtility.UrlEncode(Model.Value)}&Page={Model.Page + 1}")">
+            Next page
+            <span class="material-icons">
+                chevron_right
+            </span>
+        </a>
+    }
+</div>

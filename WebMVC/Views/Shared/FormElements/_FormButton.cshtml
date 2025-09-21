@@ -1,0 +1,9 @@
+﻿@model ButtonViewModel
+
+<button class="tw-px-4 tw-py-3 tw-flex tw-flex-row tw-align-items-center tw-gap-3 tw-justify-content-between tw-bg-btn-primary tw-text-on-primary tw-rounded-md hover:tw-bg-btn-primary-hovered hover:tw-text-on-primary @Model.CssClass">
+    <typography class-name="body-medium tw-text-on-primary hover:tw-text-on-primary tw-mx-auto">@Model.Text</typography>
+    @if (Model.Icon != null)
+    {
+        @Model.Icon
+    }
+</button>

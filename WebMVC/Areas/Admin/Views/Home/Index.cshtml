@@ -1,0 +1,43 @@
+﻿@using WebMVC.Models
+@{
+    var adminControllers = new List<string>() { "Author", "Book", "Genre", "Publisher", "Order", "GiftCard" };
+}
+
+<div>
+    <h1 class="tw-font-bold tw-text-xl">Welcome to Admin Portal.</h1>
+    <p>Continue to one of the sections below.</p>
+    <div class="tw-flex tw-flex-col tw-gap-2 tw-mt-4">
+        @foreach (var controller in adminControllers)
+        {
+            <div class="tw-grid tw-grid-cols-[minmax(0,15%)_minmax(0,35%)_minmax(0,50%)] tw-justify-items-start tw-align-content-center tw-gap-2">
+                <div>
+                @await Html.PartialAsync("_Button", new ButtonViewModel() { AspAction = "Create", Text = $"Create {controller}", AspController = controller, AspArea = "Admin"})
+                </div>
+                <form class="tw-flex" onsubmit="navigateToEdit(event, 'editInput-@controller', '@controller', 'Edit')">
+                    @await Html.PartialAsync("FormElements/_FormButton", new ButtonViewModel() { Text = $"Edit {controller}", CssClass = "tw-rounded-r-none" }) <input type="number" id="editInput-@controller" class="tw-border tw-rounded-r-md tw-pl-2" placeholder="Enter ID of record here"/>
+
+                </form>
+                <form class="tw-flex" onsubmit="navigateToEdit(event, 'detailInput-@controller', '@controller', 'Detail')">
+                    @await Html.PartialAsync("FormElements/_FormButton", new ButtonViewModel() { Text = $"Detail of record from {controller}", CssClass = "tw-rounded-r-none" })
+                    <input type="number" id="detailInput-@controller" class="tw-border tw-rounded-r-md tw-pl-2" placeholder="Enter ID of record here"/>
+
+                </form>
+            </div>
+        }
+        @await Html.PartialAsync("_Button", new ButtonViewModel() {Text = "Reset User password", CssClass = "tw-w-max", AspArea = "Admin", AspController = "Account", AspAction = "ResetPassword"})
+    </div>
+</div>
+
+<script>
+    function navigateToEdit(event, inputId, controller, action) {
+        event.preventDefault();
+        const inputValue = document.getElementById(inputId).value;
+        console.log(inputValue);
+        if (inputValue) {
+            const url = `/Admin/${controller}/${action}/${inputValue}`;
+            window.location.href = url;
+        } else {
+            alert('Please enter a valid ID in the input field before trying again.');
+        }
+    }
+</script>

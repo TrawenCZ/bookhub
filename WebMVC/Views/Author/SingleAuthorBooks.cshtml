@@ -1,0 +1,18 @@
+﻿@using WebMVC.Models;
+@model AuthorViewModel
+
+<typography class-name="headline-large">Books written by @Model.Name</typography>
+
+@if (Model.BooksWritten != null && Model.BooksWritten.Any())
+{
+    <div class="tw-flex tw-flex-row tw-flex-wrap tw-justify-start tw-items-start tw-gap-6 tw-p-5">
+        @foreach (var book in Model.BooksWritten)
+        {
+            @await Html.PartialAsync("_BookSimple", book)
+        }
+    </div>
+}
+else
+{
+    <typography class-name="body-large">@Model.Name has not written any books yet.</typography>
+}

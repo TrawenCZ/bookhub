@@ -1,0 +1,22 @@
+services:
+  database:
+    image: postgres:alpine
+    environment:
+      - POSTGRES_USER=$DB_USER
+      - POSTGRES_PASSWORD=$DB_PASSWORD
+      - POSTGRES_DB=$DB_NAME
+    ports:
+      - ${DB_PORT}:5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  logs:
+    image: mongo
+    ports:
+      - "${LOGS_PORT}:27017"
+    volumes:
+      - logs-data:/data/db
+
+volumes:
+  db-data:
+  logs-data:

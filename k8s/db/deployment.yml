@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bookhub-db
+spec:
+  serviceName: bookhub-db-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookhub-db
+  template:
+    metadata:
+      labels:
+        app: bookhub-db
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+      containers:
+        - env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: postgresPassword
+                  name: bookhub-secrets
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  key: postgresUser
+                  name: bookhub-configmap
+            - name: PGDATA
+              value: /data/db/bookhub
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop: ["ALL"]
+
+          image: postgres
+          name: postgres
+          volumeMounts:
+            - mountPath: /data/db
+              name: bookhub-db-data
+      restartPolicy: Always
+      volumes:
+        - name: bookhub-db-data
+          persistentVolumeClaim:
+            claimName: bookhub-db-data

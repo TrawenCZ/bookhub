@@ -1,0 +1,51 @@
+﻿@using System.ComponentModel.DataAnnotations
+<form class="tw-w-full tw-relative tw-max-w-[750px] tw-mx-auto tw-py-4" action="Search/GetSearchResults">
+	<InputText
+		class="tw-w-full tw-max-w-[750px] tw-h-16 tw-border tw-border-gray-300 tw-rounded-full tw-py-3 tw-pl-5 tw-pr-14 tw-text-lg focus:tw-outline-none focus:tw-border-gray-500"
+		placeholder="Search for your book, title, author..."
+		@bind-Value="Value"
+		@oninput="@((e) => { Value = e.Value?.ToString() ?? ""; })"/>
+	<button class="tw-absolute tw-top-1/2 tw-right-6 tw-transform -tw-translate-y-1/2" type="submit" @onclick="@(() =>
+	                                                                                                           {
+		                                                                                                           if (Value.Length < 2)
+		                                                                                                           {
+			                                                                                                           ErrorMsg = "Please provide at least two characters to search.";
+		                                                                                                           }
+	                                                                                                           })" @onclick:preventDefault="_preventDefault">
+		
+		<span class="material-icons tw-text-3xl tw-mt-1">
+			search
+		</span>
+	</button>
+	<div id="search-results" class="tw-absolute tw-z-20 tw-w-full tw-bg-white tw-shadow-md tw-rounded-lg tw-mt-1 tw-p-3 tw-hidden"></div>
+	@if (ErrorMsg.Length != 0)
+	{
+		<p class="tw-text-error tw-w-full tw-font-bold tw-text-center">@ErrorMsg</p>
+	}
+</form>
+
+@code {
+	private bool _preventDefault = true;
+
+	private string _value = "";
+	private string Value
+	{
+		get => _value;
+		set
+		{
+			if (value.Length >= 2)
+			{
+				ErrorMsg = "";
+				_preventDefault = false;
+			}
+			else
+			{
+				_preventDefault = true;
+			}
+
+			_value = value;
+		}
+	}
+
+	private string ErrorMsg { get; set; } = "";
+}

@@ -1,0 +1,27 @@
+﻿@using Mapster
+@model WebMVC.Models.Account.WishlistViewModel
+
+<div class="tw-flex tw-justify-center tw-items-center tw-gap-2">
+    <span class="material-icons">
+        favorite
+    </span>
+    <typography class-name="headline-large tw-text-center">This is <span class="tw-text-primary">@Model.UserName</span>'s Wishlist</typography>
+    <span class="material-icons">
+        favorite
+    </span>
+</div>
+<div class="tw-flex tw-flex-wrap tw-gap-4 tw-p-8">
+    @if (Model.WishlistItems.Count == 0)
+    {
+        <div class="tw-flex tw-justify-center tw-items-center tw-w-full tw-h-64 tw-gap-2">
+            <typography class-name="body-large tw-italic">You haven't wishlisted anything yet</typography>
+            <span class="material-icons tw-text-red-700 tw-text-4xl">
+                heart_broken
+            </span>
+        </div>
+    }
+    @foreach (var wishlistItem in Model.WishlistItems)
+    {
+        @await Html.PartialAsync("_BookSimple", wishlistItem.Book.Adapt<BookSimpleViewModel>())
+    }
+</div>

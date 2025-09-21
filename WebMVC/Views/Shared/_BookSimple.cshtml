@@ -1,0 +1,9 @@
+﻿@model BookSimpleViewModel
+
+<a class="tw-border tw-h-auto tw-transition-transform tw-duration-200 tw-border-border tw-rounded-sm tw-p-2 tw-w-40 tw-cursor-pointer hover:tw-text-on-surface-var hover:tw-scale-110 @Model.CssClass" asp-action="Details" asp-controller="Book" asp-route-id="@Model.Id">
+    <div class="tw-flex tw-flex-col tw-gap-1">
+        <img src="@Model.Image?.FilePath" alt="@Model.Image?.Alt" class="tw-w-full tw-h-56 tw-bg-gray-200" loading="lazy">
+        <typography class-name="headline-small tw-text-start">@Model.Name</typography>
+        <typography class-name="body-small tw-text-on-surface-var tw-text-start tw-line-clamp-2">@Model.Description</typography>
+    </div>
+</a>

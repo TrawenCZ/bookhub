@@ -1,0 +1,51 @@
+@model WebMVC.Models.Account.UserProfileViewModel
+
+@{
+    var wishListRedirect = new ButtonViewModel
+    {
+        Text = "Wishlist",
+        CssClass = "!tw-p-0 tw-outline-none tw-bg-transparent tw-text-underline hover:tw-bg-transparent hover:tw-outline-none",
+        TextCssClass = "tw-underline tw-text-on-surface hover:tw-text-on-surface-var",
+        AspController = "Account",
+        AspAction = "Wishlist",
+    };
+
+    var adminRoute = new ButtonViewModel
+            {
+                Text = "Enter Admin Portal",
+                CssClass = "!tw-p-0 tw-outline-none tw-bg-transparent tw-text-underline hover:tw-bg-transparent hover:tw-outline-none",
+                TextCssClass = "tw-underline tw-text-on-surface hover:tw-text-on-surface-var",
+                AspArea = "Admin",
+            };
+
+    var logout = new ButtonViewModel()
+            {
+                Text = "Log out",
+                CssClass = "tw-bg-error",
+                AspController = "Account",
+                AspAction = "Logout"
+            };
+}
+
+<div class="tw-w-64 tw-h-64 tw-bg-gray-200 tw-rounded-full tw-flex tw-justify-center tw-items-center">
+    <span class="material-icons tw-text-[180px]">
+        person
+    </span>
+</div>
+<div class="tw-flex tw-flex-col tw-justify-between tw-h-full tw-items-start tw-gap-4 tw-py-8">
+    <div class="tw-flex tw-flex-col tw-justify-center tw-items-start tw-gap-2">
+        <div class="tw-text-2xl tw-font-bold tw-text-gray-800">
+            @Model.UserName
+        </div>
+        <div class="tw-text-sm tw-text-gray-600">
+            @Model.Email
+        </div>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        @await Html.PartialAsync("_Button", adminRoute)
+
+    }
+    @await Html.PartialAsync("_Button", wishListRedirect)
+    @await Html.PartialAsync("_Button", logout)
+</div>

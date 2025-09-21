@@ -1,0 +1,8 @@
+﻿
+<a class="tw-border-2 tw-transition-transform tw-duration-100 active:tw-scale-95 tw-border-border tw-px-4 tw-py-3 tw-flex tw-flex-row tw-align-items-center tw-gap-3 tw-justify-content-between tw-bg-btn-container tw-text-on-container tw-rounded-md hover:tw-border-btn-primary-hovered hover:tw-text-btn-primary-hovered @Model.CssClass" asp-controller="@Model.AspController" asp-action="@Model.AspAction">
+    <typography class-name="body-medium tw-mx-auto tw-text-">@Model.Text</typography>
+    @if (Model.Icon != null)
+    {
+        @Model.Icon
+    }
+</a>

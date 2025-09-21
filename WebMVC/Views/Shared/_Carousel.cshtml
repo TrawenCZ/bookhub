@@ -1,0 +1,78 @@
+﻿@using System.Text.RegularExpressions
+@using WebMVC.TagHelpers
+@model CarouselViewModel
+
+@{
+    var idFromTitle = Regex.Replace(@Model.Title, @"\s+", "");
+    var needsCarousel = Model.Books.Count > 4;
+}
+
+<section class="pt-5 pb-5 @Model.CssClass">
+    <typography class-name="headline-medium tw-text-start tw-ml-4 tw-mb-[-1rem]">@Model.Title</typography>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 position-relative">
+
+                @if (needsCarousel)
+                {
+                    <button class="mb-3 mr-1 position-absolute tw-z-10 tw-left-16 tw-top-[40%] hover:tw-text-on-surface-var"
+                            href="#carouselWithBooks-@idFromTitle"
+                            data-slide="prev">
+                        <span class="material-icons tw-text-5xl">
+                            arrow_circle_left
+                        </span>
+                    </button>
+                }
+
+                @if (needsCarousel)
+                {
+                    <button class="mb-3 position-absolute tw-z-10 tw-right-16 tw-top-[40%] hover:tw-text-on-surface-var"
+                            href="#carouselWithBooks-@idFromTitle"
+                            data-slide="next">
+                        <span class="material-icons tw-text-5xl">
+                            arrow_circle_right
+                        </span>
+                    </button>
+                }
+
+                <div id="carouselWithBooks-@idFromTitle"
+                     class="carousel slide carousel-fade"
+                     data-interval="false"
+                     data-ride="carousel">
+                    
+                    <div class="carousel-inner">
+
+                        @for (var i = 0; i < Model.Books.Count; i += 4)
+                        {
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <div class="tw-flex tw-flex-row tw-gap-8 m-0 tw-justify-center tw-py-8">
+                                    @if (needsCarousel)
+                                    {
+                                        @await Html.PartialAsync("_BookSimpleDisabled", Model.Books[i - 1 < 0 ? Model.Books.Count - 1 : i - 1])
+
+                                    }
+
+                                    @foreach (var book in Model.Books.Slice(i, Math.Min(4, Model.Books.Count - i)))
+                                    {
+                                        @await Html.PartialAsync("_BookSimple", book)
+                                    }
+
+                                    @if (needsCarousel)
+                                    {
+                                        @await Html.PartialAsync("_BookSimpleDisabled", Model.Books[(i + 1) % Model.Books.Count])
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script type="text/javascript"
+        src=
+        "https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"></script>

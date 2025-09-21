@@ -1,0 +1,12 @@
+﻿@model ButtonViewModel
+
+<a class="tw-px-4 tw-transition-transform tw-duration-100 tw-py-3 tw-flex tw-flex-row tw-items-center tw-gap-3 justify-content-between tw-bg-btn-primary tw-text-on-primary tw-rounded-md hover:tw-bg-btn-primary-hovered hover:tw-text-on-primary active:tw-scale-95 @Model.CssClass" asp-controller="@Model.AspController" asp-action="@Model.AspAction" asp-area="@Model.AspArea" asp-route-id="@Model.AspRouteId">
+    @if (Model.Text != null)
+    {
+        <typography class-name="body-medium tw-text-on-primary hover:tw-text-on-primary @Model.TextCssClass">@Model.Text</typography>
+    }
+    @if (Model.Icon != null)
+    {
+        @Model.Icon
+    }
+</a>

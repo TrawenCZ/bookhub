@@ -1,0 +1,102 @@
+﻿@using BusinessLayer.DTOs.GenreDTOs
+@using Microsoft.AspNetCore.Html
+@using WebMVC.TagHelpers
+@model WebMVC.Models.BookDetail.BookDetailedViewModel
+
+@{
+    var buttonAddToCart = new ButtonViewModel
+    {
+        Text = "Add to cart",
+        Icon = new HtmlString("<span class=\"material-icons tw-text-3xl\">add_shopping_cart</span>"),
+        CssClass = "tw-w-64 tw-h-14",
+        AspController = "Book",
+        AspAction = "AddToCart",
+        AspRouteId = Model.Id.ToString()
+    };
+    var buttonAddToWishlist = new ButtonViewModel
+    {
+        Icon = new HtmlString($"<span class=\"material-icons tw-text-3xl {(Model.IsWishlisted ? "tw-text-red-500" : "")}\">{(Model.IsWishlisted ? "favorite" : "favorite_outline")}</span>"),
+        CssClass = "tw-w-max tw-h-14 [&_svg]:tw-h-full tw-pt-2",
+        AspController = "Book",
+        AspAction = Model.IsWishlisted ? "RemoveFromWishlist" : "AddToWishlist",
+        AspRouteId = Model.Id.ToString()
+    };
+    bool? addedToCart = Context.Request.Query.ContainsKey("addedToCart") ? Context.Request.Query["addedToCart"] == "True" : null;
+    bool? addedToWishlist = Context.Request.Query.ContainsKey("addedToWishlist") ? Context.Request.Query["addedToWishlist"] == "True" : null;
+    bool? removedFromWishlist = Context.Request.Query.ContainsKey("removedFromWishlist") ? Context.Request.Query["removedFromWishlist"] == "True" : null;
+}
+
+@if (addedToCart != null)
+{
+    <h1 class="@((bool)addedToCart ? "tw-text-success" : "tw-text-error") tw-font-bold tw-text-2xl tw-w-full tw-text-center">🎉 @((bool)addedToCart ? "Successfully added to cart." : "Could not add item to the cart. Please reach to our support team.")</h1>
+}
+
+@if (addedToWishlist != null)
+{
+    <h1 class="@((bool)addedToWishlist ? "tw-text-success" : "tw-text-error") tw-font-bold tw-text-2xl tw-w-full tw-text-center">🎉 @((bool)addedToWishlist ? "Successfully added to wishlist." : "Could not add item to the wishlist. Please reach to our support team.")</h1>
+}
+
+@if (removedFromWishlist != null)
+{
+    <h1 class="@((bool)removedFromWishlist ? "tw-text-success" : "tw-text-error") tw-font-bold tw-text-2xl tw-w-full tw-text-center">🎉 @((bool)removedFromWishlist ? "Successfully removed from wishlist." : "Could not remove item from the wishlist. Please reach to our support team.")</h1>
+}
+<div class="tw-mt-16 tw-py-2 tw-flex tw-flex-row tw-gap-24 tw-w-full @Model.CssClass">
+
+    <img src="@Model.Images?.FirstOrDefault()?.FilePath" alt="@Model.Images?.FirstOrDefault()?.Alt" class="tw-w-auto tw-max-w-96 tw-h-[480px] tw-bg-gray-200 tw-rounded-lg tw-aspect-[3/5]">
+    <div class="tw-flex tw-flex-col tw-justify-between tw-items-start">
+        <div class="tw-flex tw-flex-col">
+            <div class="tw-flex tw-flex-row tw-gap-2 tw-justify-between">
+                <typography class-name="headline-large">@Model.Name</typography>
+                <div class="tw-flex tw-flex-col">
+                    @if (Model.Rating != null)
+                    {
+                        <typography class-name="label-small tw-text-end">User Rating</typography>
+                        <div class="tw-flex tw-flex-row">
+                            @for (var i = 0; i < Model.Rating; i++)
+                            {
+                                <span class="material-icons">
+                                    star
+                                </span>
+                            }
+                            @for (var i = 0; i < 5 - Model.Rating; i++)
+                            {
+                                <span class="material-icons">
+                                    star_outline
+                                </span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tw-flex tw-flex-row tw-gap-2">
+                @foreach (var genre in Model.Genres ?? new List<ResponseGenreDto>())
+                {
+                    <span class="tw-bg-gray-200 tw-text-gray-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-sm tw-font-medium">
+                        @genre.Name
+                    </span>
+                }
+            </div>
+            <typography class-name="body-medium tw-mt-4">@Model.Description</typography>
+        </div>
+        <div class="tw-flex tw-flex-col tw-gap-4">
+            <div class="tw-flex tw-flex-col">
+                <typography class-name="headline-small tw-text-start tw-line-through">@(Model.Price + new Random(Model.Price).Next(10, 80)) CZK</typography>
+                <typography class-name="headline-large tw-text-primary tw-text-start">@Model.Price CZK</typography>
+            </div>
+            <div class="tw-flex tw-gap-2">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    @await Html.PartialAsync("_Button", buttonAddToCart)
+                    @await Html.PartialAsync("_OutlinedButton", buttonAddToWishlist)
+                }
+                else
+                {
+                    <p>Log in to be able to purchase this book.</p>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("_Carousel", Model.SimilarBooksCarousel)

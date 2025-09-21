@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model WebMVC.Models.Account.RegisterViewModel
+
+<form asp-action="Register" method="post">
+    <div class="d-flex flex-column align-items-center tw-mx-auto tw-max-w-[30rem] tw-border tw-p-8 tw-rounded-lg [&>label]:tw-w-full [&>label]:tw-text-left [&>label]:tw-font-medium [&_.input-group-prepend]:tw-w-10 [&_.input-group-text]:tw-justify-center [&_.field-validation-error]:tw-text-red-400 [&>span>span]:tw-text-error">
+        <typography class-name="headline-medium" class="mb-16">Enter details for your new account</typography>
+        <label asp-for="Email" class="tw-mt-4 tw-mb-1"></label>
+        <div class="input-group mb-3 mt-8">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">@@</span>
+            </div>
+            <input type="email" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" asp-for="Email">
+        </div>
+        <span asp-validation-for="Email"></span>
+
+        <component type="typeof(ValidatedPassword)" render-mode="ServerPrerendered" asp-for="Password"/>
+
+        <div class="tw-gap-4 tw-flex [&>*]:tw-w-32 [&>*]:tw-px-3 [&>*]:tw-py-2">
+            <button type="submit" class="tw-bg-btn-primary tw-text-on-primary tw-rounded-md hover:tw-bg-btn-primary-hovered">Register</button>
+        </div>
+    </div>
+</form>

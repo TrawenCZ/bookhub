@@ -1,0 +1,82 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using WebMVC.TagHelpers
+@model WebMVC.Models.Cart.CartViewModel
+
+@{
+	var appliedDiscounts = Model.AppliedGiftCardCodes.Sum(gcc => gcc.Value);
+}
+
+<div class="tw-flex tw-gap-8">
+	@if (Model.CartItems.Count == 0)
+	{
+		<div class="tw-flex tw-flex-row tw-w-full tw-gap-2 tw-items-center tw-justify-center tw-mt-24">
+			<typography class-name="body-large tw-italic">No items added to the cart yet</typography>
+			<span class="material-icons tw-text-primary tw-text-4xl">production_quantity_limits</span>
+		</div>
+	}
+	else
+	{
+		<div class="tw-flex-grow tw-mb-96">
+			@foreach (var cartItem in Model.CartItems)
+			{
+				@await Html.PartialAsync("Item", cartItem)
+			}
+		</div>
+
+		<div class="tw-fixed tw-right-5 tw-bottom-5 tw-bg-surface lg:tw-relative lg:tw-right-0 lg:tw-bottom-0 tw-h-max tw-border tw-min-w-[350px] tw-border-border tw-rounded-lg tw-p-6 tw-flex-shrink-0">
+			<typography class-name="headline-medium tw-text-center tw-mb-6">Order Summary</typography>
+
+			<div class="tw-flex tw-flex-col tw-gap-3">
+				@if (appliedDiscounts > 0)
+				{
+					<div class="tw-flex tw-justify-between">
+						<typography class-name="body-large-thin">Subtotal</typography>
+						<typography class-name="body-large-thin">@Model.Subtotal CZK</typography>
+					</div>
+
+					<div class="tw-flex tw-justify-between">
+						<typography class-name="body-large-thin tw-text-success">Applied discounts</typography>
+						<typography class-name="body-large-thin tw-text-success">-@appliedDiscounts CZK</typography>
+					</div>
+
+					<hr class="tw-border-border-lighter tw-my-4 tw-mx-4">
+				}
+
+
+				<div class="tw-flex tw-justify-between">
+					<typography class-name="headline-medium tw-font-medium">Total</typography>
+					<typography class-name="headline-medium tw-font-medium">@(Model.Subtotal - appliedDiscounts) CZK</typography>
+				</div>
+			</div>
+
+			<hr class="tw-border-border-lighter tw-my-4 tw-mx-4">
+
+			@if (Model.AppliedGiftCardCodes.Count > 0)
+			{
+				<div class="tw-flex tw-flex-col tw-gap-2 tw-mb-3">
+					@foreach (var appliedGiftCardCode in Model.AppliedGiftCardCodes)
+					{
+						<div class="tw-border tw-border-success tw-pl-3 tw-rounded-md tw-text-success tw-flex tw-gap-2 tw-w-max tw-items-center">
+							<p>@appliedGiftCardCode.Code</p>
+							@await Html.PartialAsync("_OutlinedButton", new ButtonViewModel { Text = "\u2715", AspController = "Cart", AspAction = "WithdrawGiftCardCode", AspRouteId = appliedGiftCardCode.Id.ToString(), CssClass = "!tw-border-0 tw-text-error  hover:tw-bg-error hover:!tw-text-white" })
+						</div>
+					}
+				</div>
+			}
+
+			<form asp-controller="Cart" asp-action="ApplyGiftCardCode" class="tw-flex tw-gap-2">
+				<input name="GiftCardCode" type="text" placeholder="Your voucher code" class="tw-border tw-border-gray-300 tw-rounded-lg tw-px-3 tw-py-2">
+				<button class="tw-px-4 tw-transition-transform tw-duration-100 tw-py-3 tw-flex tw-flex-row tw-items-center tw-gap-3 tw-border tw-border-primary tw-text-primary justify-content-between tw-rounded-md hover:tw-bg-primary-hovered hover:tw-text-on-primary active:tw-scale-95">
+					Apply
+				</button>
+			</form>
+			<form class="tw-flex tw-flex-col tw-gap-2 tw-mt-8" asp-controller="Cart" asp-action="CreateOrder">
+				<button class="tw-px-4 tw-transition-transform tw-duration-100 tw-py-3 tw-flex tw-flex-row tw-items-center tw-gap-3 justify-content-between tw-bg-primary tw-text-on-primary tw-rounded-md hover:tw-bg-primary-hovered hover:tw-text-on-primary active:tw-scale-95">
+					Confirm and Pay
+					<span class="material-icons tw-text-xl">point_of_sale</span>
+				</button>
+			</form>
+
+		</div>
+	}
+</div>

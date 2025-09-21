@@ -1,0 +1,18 @@
+﻿@model GenreViewModel
+
+
+<typography class-name="headline-large">Books from '@Model.Name' genre</typography>
+
+@if (Model.Books != null && Model.Books.Any())
+{
+    <div class="tw-flex tw-flex-row tw-flex-wrap tw-justify-start tw-items-start tw-gap-6 tw-p-5">
+        @foreach (var book in Model.Books)
+        {
+            @await Html.PartialAsync("_BookSimple", book)
+        }
+    </div>
+}
+else
+{
+    <typography class-name="body-large">There were no books written in @Model.Name genre yet.</typography>
+}

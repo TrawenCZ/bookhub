@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bookhub-configmap
+data:
+  postgresUser: bookhub-db-prod
+  mongoLogsUser: bookhub-log-db-prod
+  bookhubPowerUserEmail: bookhub-root@bookhub.com

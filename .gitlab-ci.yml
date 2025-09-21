@@ -1,0 +1,40 @@
+default:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  tags:
+    - shared-fi
+
+variables:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+before_script:
+  - dotnet restore
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+stages:
+  - lint
+  - build
+  - test
+
+lint:
+  stage: lint
+  script:
+    - echo "Restoring dotnet tools..."
+    - dotnet tool restore
+    - echo "Starting project lint..."
+    - dotnet csharpier --check .
+
+build:
+  stage: build
+  script:
+    - echo "Starting project build..."
+    - dotnet build --configuration Release
+
+test: 
+  stage: test
+  script:
+    - echo "Starting project testing..."
+    - dotnet test

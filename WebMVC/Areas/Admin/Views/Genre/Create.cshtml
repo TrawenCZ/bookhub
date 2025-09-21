@@ -1,0 +1,4 @@
+﻿@using BusinessLayer.DTOs.GenreDTOs
+@using WebMVC.Models.FormElements
+
+@await Html.PartialAsync("FormElements/_FormGenerator", new FormGeneratorViewModel { EntityType = typeof(AddGenreDto), Action = "Create", FormTitle = "Create new Genre"})

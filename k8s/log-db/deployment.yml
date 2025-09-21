@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bookhub-log-db
+spec:
+  serviceName: bookhub-log-db-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookhub-log-db
+  template:
+    metadata:
+      labels:
+        app: bookhub-log-db
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+      containers:
+        - env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: mongoLogsPassword
+                  name: bookhub-secrets
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  key: mongoLogsUser
+                  name: bookhub-configmap
+            - name: MONGO_INITDB_DATABASE
+              value: logs
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop: ["ALL"]
+
+          image: mongo
+          name: mongo-logs
+          volumeMounts:
+            - mountPath: /data/db
+              name: bookhub-log-db-data
+      restartPolicy: Always
+      volumes:
+        - name: bookhub-log-db-data
+          persistentVolumeClaim:
+            claimName: bookhub-log-db-data

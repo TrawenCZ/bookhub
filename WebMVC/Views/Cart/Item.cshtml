@@ -1,0 +1,41 @@
+﻿@using Microsoft.AspNetCore.Html
+@using WebMVC.TagHelpers
+@model BusinessLayer.DTOs.CartDTOs.ResponseCartItemDto
+
+@{
+    var buttonAddOne = new ButtonViewModel
+    {
+        CssClass = "!tw-py-1 tw-rounded-l-none",
+        Icon = new HtmlString($"<span class=\"material-icons tw-text-xl\">add</span>"),
+        AspController = "Cart",
+        AspAction = "Add-One",
+        AspRouteId = Model.BookId.ToString()
+    };
+    var buttonRemoveOne = new ButtonViewModel
+    {
+        CssClass = "!tw-py-1 tw-rounded-r-none",
+        Icon = new HtmlString($"<span class=\"material-icons tw-text-xl\">remove</span>"),
+        AspController = "Cart",
+        AspAction = "Remove-One",
+		AspRouteId = Model.BookId.ToString()
+    };
+}
+
+<div class="tw-p-4 tw-border tw-border-border-light tw-rounded-lg tw-flex tw-flex-row tw-gap-12 tw-mb-8 tw-min-w-max">
+    <img src="@Model.ImageFilePath" alt="@Model.Name Cover" class="tw-w-auto tw-aspect-[3/5] tw-h-[480px] tw-bg-gray-200 tw-rounded-lg">
+    <div class="tw-flex tw-flex-col tw-justify-between tw-w-full">
+        <div class="tw-flex tw-flex-col">
+            <typography class-name="headline-large">@Model.Name</typography>
+        </div>
+        <div class="tw-flex tw-flex-row tw-justify-between tw-items-end">
+            <typography class-name="headline-large tw-w-max tw-mr-6">@Model.Price CZK</typography>
+            <div id="quantityControls" class="tw-flex tw-flex-row tw-gap-4 tw-items-center">
+                <div class="tw-flex tw-flex-row">
+                    @await Html.PartialAsync("_OutlinedButton", buttonRemoveOne)
+                    @await Html.PartialAsync("_Button", buttonAddOne)
+                </div>
+                <typography class-name="headline-medium">@Model.Quantity</typography>
+            </div>
+        </div>
+    </div>
+</div>

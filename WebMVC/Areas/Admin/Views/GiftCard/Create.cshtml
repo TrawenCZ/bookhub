@@ -1,0 +1,4 @@
+﻿@using BusinessLayer.DTOs.GiftCardDTOs
+@using WebMVC.Models.FormElements
+
+@await Html.PartialAsync("FormElements/_FormGenerator", new FormGeneratorViewModel { EntityType = typeof(AddGiftCardDto), Action = "Create", FormTitle = "Create new Gift Card" })

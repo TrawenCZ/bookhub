@@ -1,0 +1,142 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Html
+<!DOCTYPE html>
+
+@{
+    var loginButtonModel = new ButtonViewModel
+    {
+        Text = "Log in",
+        AspController = "Account",
+        AspAction = "Login",
+        CssClass = "!tw-py-2"
+    };
+    var userProfileButtonModel = new ButtonViewModel
+    {
+        Icon = new HtmlString("<span class=\"material-icons tw-text-2xl tw-w-8 tw-h-8 tw-flex tw-justify-center\">person</span>"),
+        AspController = "Account",
+        AspAction = "Profile",
+        CssClass = "!tw-p-1 !tw-rounded-full"
+    };
+    var orderButtonModel = new ButtonViewModel
+    {
+        Icon = new HtmlString("<span class=\"material-icons tw-text-2xl tw-w-8 tw-h-8 tw-flex tw-justify-center\">shopping_cart</span>"),
+        AspController = "Cart",
+        AspAction = "Index",
+        CssClass = "!tw-p-1 !tw-rounded-full !tw-bg-primary !tw-text-on-primary !tw-border-primary"
+    };
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - WebMVC</title>
+    <link rel="icon" type="image/x-icon" href="/assets/bookhub-icon.png">
+
+    <base href="~/"/>
+    <component type="typeof(HeadOutlet)"
+               render-mode="ServerPrerendered"/>
+
+
+    <!-- Minified script for using Material Symbols and Icons -->
+    <script src="~/js/materialize.min.js"></script>
+    <!--Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Inter:ital,opsz@1,14..32&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      prefix: 'tw-',
+      theme: {
+          extend:  {
+          borderColor: {
+                DEFAULT: 'var(--border)',
+            },
+            colors: {
+                primary: 'var(--primary)',
+                "primary-hovered": 'var(--primary-hovered)',
+                "on-primary": 'var(--on-primary)',
+                
+                container: 'var(--container)',
+                "on-container": 'var(--on-container)',
+
+                success: 'var(--success)',
+
+                error: 'var(--error)',
+                "on-error": 'var(--on-error)',
+                "error-container": 'var(--error-container)',
+                "on-error-container": 'var(--on-error-container)',
+
+                surface: 'var(--surface)',
+                "surface-light": 'var(--surface-light)',
+                "on-surface": 'var(--on-surface)',
+                "on-surface-var": 'var(--on-surface-var)',
+                
+                border: 'var(--border)',
+                "border-light": 'var(--border-light)',
+                "border-lighter": 'var(--border-lighter)',
+                
+                "btn-primary": 'var(--btn-primary)',
+                "btn-primary-hovered": 'var(--btn-primary-hovered)',
+            }
+          }
+      }
+    }
+  </script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body class="mx-auto">
+
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light box-shadow mb-3">
+        <div class="container-fluid !tw-justify-normal">
+
+            <a class="tw-w-[16rem] tw-flex tw-items-center nav-link text-dark tw-p-0 tw-text-2xl" asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/assets/bookhub-icon.png" class="ratio-1x1 tw-h-14 mx-1"/><span class="fw-bold">Book</span><span>Hub</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="tw-flex tw-w-full tw-justify-end tw-gap-2">
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    @await Html.PartialAsync("_OutlinedButton", userProfileButtonModel)
+                    @await Html.PartialAsync("_OutlinedButton", orderButtonModel)
+                }
+                else
+                {
+                    @await Html.PartialAsync("_OutlinedButton", loginButtonModel)
+                }
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="tw-min-h-[calc(100vh-10rem)] container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="footer text-muted">
+    <div class="container">
+        &copy; 2024 - CatastrophicDesigners ltd. - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </div>
+</footer>
+
+<script src="_framework/blazor.server.js"></script>
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

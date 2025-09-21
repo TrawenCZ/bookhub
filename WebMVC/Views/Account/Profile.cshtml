@@ -1,0 +1,13 @@
+﻿@model WebMVC.Models.Account.UserProfileViewModel
+
+<div class="tw-flex tw-flex-row tw-justify-start tw-items-start tw-gap-8 tw-h-[260px] tw-mb-24">
+    @await Html.PartialAsync("ProfileDetails", Model)
+</div>
+
+<div class="tw-flex tw-flex-row tw-justify-start">
+    <typography class-name="headline-medium">Your shopping history</typography>
+</div>
+@foreach (var order in Model.Orders)
+{
+    @await Html.PartialAsync("_Order", order)
+}
